@@ -18,7 +18,6 @@ type PopoverName =
     | "compose_control_buttons"
     | "starred_messages"
     | "drafts"
-    | "recap"
     | "left_sidebar_inbox_popover"
     | "left_sidebar_all_messages_popover"
     | "left_sidebar_recent_view_popover"
@@ -43,7 +42,6 @@ export const popover_instances: Record<PopoverName, tippy.Instance | null> = {
     compose_control_buttons: null,
     starred_messages: null,
     drafts: null,
-    recap: null,
     left_sidebar_inbox_popover: null,
     left_sidebar_all_messages_popover: null,
     left_sidebar_recent_view_popover: null,

@@ -20,7 +20,6 @@ import * as overlays from "./overlays.ts";
 import {page_params} from "./page_params.ts";
 import * as people from "./people.ts";
 import * as popovers from "./popovers.ts";
-import * as recap_overlay_ui from "./recap_overlay_ui.ts";
 import * as recent_view_ui from "./recent_view_ui.ts";
 import * as reminders_overlay_ui from "./reminders_overlay_ui.ts";
 import * as scheduled_messages_overlay_ui from "./scheduled_messages_overlay_ui.ts";
@@ -482,11 +481,6 @@ function do_hashchange_overlay(old_hash: string | undefined): void {
 
     if (base === "drafts") {
         drafts_overlay_ui.launch();
-        return;
-    }
-
-    if (base === "recap") {
-        recap_overlay_ui.launch();
         return;
     }
 
