@@ -29,6 +29,7 @@ import * as transmit from "./transmit.ts";
 import {user_settings} from "./user_settings.ts";
 import * as util from "./util.ts";
 import * as zcommand from "./zcommand.ts";
+import * as topic_drift from "./topic_drift.ts";
 
 // Docs: https://zulip.readthedocs.io/en/latest/subsystems/sending-messages.html
 
@@ -174,7 +175,12 @@ export function send_message_success(
                 sent_message.topic,
             );
         }
+        
+        topic_drift.on_message_sent(sent_message.stream_id, sent_message.topic);
     }
+
+ 
+    
 }
 
 export let send_message = (): void => {

@@ -1,0 +1,19 @@
+<div class="compose_banner {{banner_type}} {{classname}}">
+    <div class="banner_content">
+        <span class="banner_message">
+            <i class="zulip-icon zulip-icon-lightbulb" aria-hidden="true"></i>
+            {{#tr}}
+                Topic may have drifted. Suggested title: <strong>"{suggested_title}"</strong>
+            {{/tr}}
+        </span>
+        <div class="banner_actions">
+            <button type="button" class="accept-suggestion main-view-banner-action-button">
+                {{t "Rename topic" }}
+            </button>
+            <button type="button" class="dismiss-suggestion main-view-banner-action-button quiet">
+                {{t "Dismiss" }}
+            </button>
+        </div>
+    </div>
+    <a role="button" class="zulip-icon zulip-icon-close main-view-banner-close-button dismiss-suggestion" aria-label="{{t 'Close' }}"></a>
+</div>
