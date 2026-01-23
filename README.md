@@ -1,88 +1,169 @@
-# Notes for the MLiP Assignment
+# Zulip with LLM-Powered Features
 
-We strongly recommend to work with the recommended setup using Vagrant as described in the documentation: https://zulip.readthedocs.io/en/latest/development/setup-recommended.html
+This repository contains a modified version of Zulip with two LLM-powered features:
+1. **Message Recap** - AI-generated summaries of unread messages
+2. **Topic Title Improver** - Detects topic drift and suggests better titles
 
-This way you can install all dependencies for a development environment with `vagrant up`, use `vagrant ssh`  to get a shell in the VM with all dependencies from where you can start the server with `tools/run-dev` and edit with VSCode's Remote-SSH feature.
+## Prerequisites
 
+- [Vagrant](https://www.vagrantup.com/downloads) (2.2.6 or later)
+- [VirtualBox](https://www.virtualbox.org/wiki/Downloads) (6.1 or later) or another supported provider
+- At least 8GB RAM recommended
+- Git
 
+## Installation
 
-# Zulip overview
+### 1. Clone the Repository
 
-[Zulip](https://zulip.com) is an open-source organized team chat app with unique
-[topic-based threading][why-zulip] that combines the best of email and chat to
-make remote work productive and delightful. Fortune 500 companies, [leading open
-source projects][rust-case-study], and thousands of other organizations use
-Zulip every day. Zulip is the only [modern team chat app][features] that is
-designed for both live and asynchronous conversations.
+```bash
+git clone <repository-url>
+cd <repository-directory>
+```
 
-Zulip is built by a distributed community of developers from all around the
-world, with 99+ people who have each contributed 100+ commits. With
-over 1,500 contributors merging over 500 commits a month, Zulip is the
-largest and fastest growing open source team chat project.
+### 2. Start the Vagrant VM
 
-Come find us on the [development community chat](https://zulip.com/development-community/)!
+```bash
+vagrant up
+```
 
-[![GitHub Actions build status](https://github.com/zulip/zulip/actions/workflows/zulip-ci.yml/badge.svg)](https://github.com/zulip/zulip/actions/workflows/zulip-ci.yml?query=branch%3Amain)
-[![coverage status](https://img.shields.io/codecov/c/github/zulip/zulip/main.svg)](https://codecov.io/gh/zulip/zulip)
-[![Mypy coverage](https://img.shields.io/badge/mypy-100%25-green.svg)][mypy-coverage]
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://github.com/prettier/prettier)
-[![GitHub release](https://img.shields.io/github/release/zulip/zulip.svg)](https://github.com/zulip/zulip/releases/latest)
-[![docs](https://readthedocs.org/projects/zulip/badge/?version=latest)](https://zulip.readthedocs.io/en/latest/)
-[![Zulip chat](https://img.shields.io/badge/zulip-join_chat-brightgreen.svg)](https://chat.zulip.org)
-[![Twitter](https://img.shields.io/badge/twitter-@zulip-blue.svg?style=flat)](https://twitter.com/zulip)
-[![GitHub Sponsors](https://img.shields.io/github/sponsors/zulip)](https://github.com/sponsors/zulip)
+This will:
+- Create a virtual machine with all dependencies
+- Install Python packages, Node.js, PostgreSQL, etc.
+- Set up the development database
 
-[mypy-coverage]: https://blog.zulip.org/2016/10/13/static-types-in-python-oh-mypy/
-[why-zulip]: https://zulip.com/why-zulip/
-[rust-case-study]: https://zulip.com/case-studies/rust/
-[features]: https://zulip.com/features/
+**Note:** First-time setup takes 15-30 minutes depending on your internet speed.
 
-## Getting started
+### 3. SSH into the VM
 
-- **Contributing code**. Check out our [guide for new
-  contributors](https://zulip.readthedocs.io/en/latest/contributing/contributing.html)
-  to get started. We have invested in making Zulip’s code highly
-  readable, thoughtfully tested, and easy to modify. Beyond that, we
-  have written an extraordinary 185K words of documentation for Zulip
-  contributors.
+```bash
+vagrant ssh
+```
 
-- **Contributing non-code**. [Report an
-  issue](https://zulip.readthedocs.io/en/latest/contributing/reporting-bugs.html),
-  [translate](https://zulip.readthedocs.io/en/latest/translating/translating.html)
-  Zulip into your language, or [give us
-  feedback](https://zulip.readthedocs.io/en/latest/contributing/suggesting-features.html).
-  We'd love to hear from you, whether you've been using Zulip for years, or are just
-  trying it out for the first time.
+### 4. Configure the Groq API Key
 
-- **Checking Zulip out**. The best way to see Zulip in action is to [drop
-  by](https://chat.zulip.org/?show_try_zulip_modal) the Zulip development
-  community (no account required). We also recommend reading about Zulip's
-  [unique approach](https://zulip.com/why-zulip/) to organizing conversations.
+The LLM features require a [Groq](https://groq.com/) API key. 
 
-- **Running a Zulip server**. Self-host Zulip directly on Ubuntu or Debian
-  Linux, in [Docker](https://github.com/zulip/docker-zulip), or with prebuilt
-  images for [Digital Ocean](https://marketplace.digitalocean.com/apps/zulip) and
-  [Render](https://render.com/docs/deploy-zulip).
-  Learn more about [self-hosting Zulip](https://zulip.com/self-hosting/).
+**Option A: Add to dev_settings.py (Recommended for development)**
 
-- **Using Zulip without setting up a server**. Learn about [Zulip
-  Cloud](https://zulip.com/zulip-cloud/) hosting options. Zulip sponsors free [Zulip
-  Cloud Standard](https://zulip.com/plans/) for hundreds of worthy
-  organizations, including [fellow open-source
-  projects](https://zulip.com/for/open-source/).
+Edit `/srv/zulip/zproject/dev_settings.py` inside the VM and add:
 
-- **Participating in [outreach
-  programs](https://zulip.readthedocs.io/en/latest/contributing/contributing.html#outreach-programs)**
-  like [Google Summer of Code](https://developers.google.com/open-source/gsoc/).
+```python
+GROQ_API_KEY = "your-groq-api-key-here"
+```
 
-- **Supporting Zulip**. Learn about all the ways you can [support
-  Zulip](https://zulip.com/help/support-zulip-project), including contributing
-  financially, and helping others discover it.
+**Option B: Set as environment variable**
 
-You may also be interested in reading our [blog](https://blog.zulip.org/), and
-following us on [LinkedIn](https://www.linkedin.com/company/zulip-project/),
-[Mastodon](https://fosstodon.org/@zulip), and [X](https://x.com/zulip).
+```bash
+export GROQ_API_KEY="your-groq-api-key-here"
+```
 
-Zulip is distributed under the
-[Apache 2.0](https://github.com/zulip/zulip/blob/main/LICENSE) license.
+**How to get a Groq API key:**
+1. Go to [https://console.groq.com/](https://console.groq.com/)
+2. Sign up or log in
+3. Navigate to "API Keys" in the sidebar
+4. Click "Create API Key"
+5. Copy the key and add it to your settings
+
+### 5. Start the Development Server
+
+Inside the Vagrant VM (`vagrant ssh`):
+
+```bash
+cd /srv/zulip
+./tools/run-dev
+```
+
+The server will start at: **http://localhost:9991**
+
+### 6. Access Zulip
+
+Open your browser and go to: `http://localhost:9991`
+
+**Default development credentials:**
+- Email: `iago@zulip.com`
+- Password: `abcd1234`
+
+## Using the New Features
+
+### Feature 1: Message Recap
+
+The Message Recap feature provides AI-generated summaries of your unread messages.
+
+**How to use:**
+1. Log in to Zulip
+2. Let some messages accumulate (or mark some as unread)
+3. Click **"Recap"** in the left sidebar
+4. An overlay will open showing summaries grouped by conversation
+5. Click **"View message"** links to navigate to original messages
+6. Click **"Delete recap"** to mark all messages as read
+
+**Demo Video:** [https://youtu.be/hCJAnWmV0q8](https://youtu.be/hCJAnWmV0q8)
+
+### Feature 2: Topic Title Improver
+
+The Topic Title Improver detects when a conversation has drifted from its original topic and suggests better titles.
+
+**How to use:**
+1. Create or find a topic with 5+ messages
+2. Send messages that are off-topic from the title
+3. After sending a message, if drift is detected, a banner will appear
+4. Click **"Rename topic"** to accept the suggestion, or **"Dismiss"** to ignore
+
+**Note:** To reduce API costs, drift checks only run for ~30% of messages and have a 5-minute cooldown per topic.
+
+**Demo Video:** [https://youtu.be/YSLFFDIlyIw](https://youtu.be/YSLFFDIlyIw)
+
+## Configuration Options
+
+Add these to `zproject/dev_settings.py` to customize:
+
+```python
+# Required: Groq API key
+GROQ_API_KEY = "your-api-key"
+
+# Optional: Override default models
+TOPIC_SUMMARIZATION_MODEL = "llama-3.3-70b-versatile"  # For message recap
+TOPIC_DRIFT_MODEL = "llama-3.1-8b-instant"             # For drift detection
+```
+
+## Stopping the Server
+
+Press `Ctrl+C` in the terminal running `./tools/run-dev`
+
+Or from another terminal:
+```bash
+./tools/stop-run-dev
+```
+
+## Troubleshooting
+
+### "GROQ_API_KEY not configured" error
+Make sure you've added the API key to `zproject/dev_settings.py` and restarted the dev server.
+
+### Features not working after code changes
+Restart the dev server to recompile:
+```bash
+./tools/stop-run-dev
+./tools/run-dev
+```
+
+Then hard refresh your browser (`Cmd+Shift+R` on Mac, `Ctrl+Shift+R` on Windows/Linux).
+
+### Vagrant issues
+```bash
+vagrant halt
+vagrant up
+vagrant ssh
+```
+
+## Documentation
+
+For detailed implementation documentation, see [implementation.md](implementation.md).
+
+## Dependencies
+
+All dependencies are automatically installed by Vagrant. The LLM features use:
+- **groq** Python package (already in requirements)
+- Groq API with Llama models
+
+No additional manual dependency installation is required.
