@@ -275,6 +275,8 @@ from zerver.views.video_calls import (
     register_zoom_user,
 )
 from zerver.views.welcome_bot_custom_message import send_test_welcome_bot_custom_message
+from zerver.views.recap import recap_page, recap_json
+from zerver.views.topic_drift import check_topic_drift
 from zproject import dev_urls
 
 if settings.TWO_FACTOR_AUTHENTICATION_ENABLED:  # nocoverage
@@ -997,6 +999,12 @@ urls += [
 
 # Healthcheck URL
 urls += [path("health", health)]
+
+urls += [
+    rest_path("json/recap", GET=recap_json),
+    path("recap/", recap_page, name="recap_page" ),
+    rest_path("json/topic_drift", GET=check_topic_drift),
+]
 
 # The sequence is important; if i18n URLs don't come first then
 # reverse URL mapping points to i18n URLs which causes the frontend
