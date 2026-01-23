@@ -1,0 +1,64 @@
+{% extends "zerver/base.html" %}
+{% set page_title = "Unread message recap" %}
+{% set entrypoint = "app" %}
+
+{% block title %}
+Unread message recap
+{% endblock %}
+
+{% block content %}
+<div class="recap-page">
+  <h1>Unread message recap</h1>
+  <div id="recap-content">Loading…</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(async function () {
+  const resp = await fetch("/json/recap");
+  const data = await resp.json();
+
+  const root = document.getElementById("recap-content");
+
+  if (data.error) {
+    root.innerText = data.msg;
+    return;
+  }
+
+  if (!data.sections.length) {
+    root.innerText = "You’re all caught up 🎉";
+    return;
+  }
+
+  root.innerHTML = "";
+
+  for (const section of data.sections) {
+    const div = document.createElement("div");
+    div.className = "recap-section";
+
+    const h2 = document.createElement("h2");
+    h2.innerText = section.title;
+    div.appendChild(h2);
+
+    const ul = document.createElement("ul");
+    for (const bullet of section.bullets) {
+      const li = document.createElement("li");
+      li.innerText = bullet;
+      ul.appendChild(li);
+    }
+    div.appendChild(ul);
+
+    for (const link of section.links) {
+      const a = document.createElement("a");
+      a.href = link.url;
+      a.innerText = "View message";
+      a.style.display = "block";
+      div.appendChild(a);
+    }
+
+    root.appendChild(div);
+  }
+})();
+</script>
+{% endblock %}
