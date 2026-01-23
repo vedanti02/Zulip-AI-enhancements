@@ -61,6 +61,7 @@ export function is_overlay_hash(hash: string | undefined): boolean {
         "streams",
         "channels",
         "drafts",
+        "recap",
         "groups",
         "settings",
         "organization",
