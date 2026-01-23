@@ -228,7 +228,7 @@ if external_host_env is None and not IS_DEV_DROPLET:
     USING_CAPTCHA = True
 
 TOPIC_SUMMARIZATION_MODEL = "llama-3.3-70b-versatile"
-GROQ_API_KEY = "<my-api-key>"
+GROQ_API_KEY = "YOUR_GROQ_API_KEY_HERE"
 
 # Defaults based on groq's pricing for Llama 3.3 70B Versatile 128k.
 # https://groq.com/pricing/
