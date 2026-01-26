@@ -14,7 +14,7 @@ The Message Recap feature provides users with an AI-generated summary of their u
 
 ### Demo Video
 
-[Link to Message Recap Demo Video](https://youtu.be/hCJAnWmV0q8)
+[Link to Message Recap Demo Video](https://youtu.be/6Ni-DTJ417c)
 
 ### Backend Implementation
 
@@ -180,7 +180,6 @@ for i, bullet in enumerate(summary["bullets"]):
 3. Frontend fetches `/json/recap`
 4. Summary sections are rendered with clickable "View message" links
 5. User can click links to navigate to original messages
-6. User can delete recap (marks all messages as read)
 
 ---
 
@@ -192,8 +191,7 @@ The Topic Title Improver detects when a Zulip topic's discussion has drifted fro
 
 ### Demo Video
 
-[Link to Topic Title Improver Demo Video](https://youtu.be/YSLFFDIlyIw)
-
+[Link to Topic Title Improver Demo Video](https://youtu.be/HotXrMJnGBg)
 ### Backend Implementation
 
 #### Architecture

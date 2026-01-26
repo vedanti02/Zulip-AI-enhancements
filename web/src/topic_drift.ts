@@ -18,6 +18,10 @@ import * as message_edit from "./message_edit.ts";
 const CHECK_PROBABILITY = 0.3;     // Only check 30% of eligible messages
 const COOLDOWN_MS = 5 * 60 * 1000; // 5 minute cooldown between checks per topic
 
+// //for testing
+// const CHECK_PROBABILITY = 1;     
+// const COOLDOWN_MS = 10; 
+
 // Track recent drift checks to avoid spamming
 const recent_checks: Map<string, number> = new Map();
 

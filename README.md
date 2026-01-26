@@ -70,6 +70,8 @@ Inside the Vagrant VM (`vagrant ssh`):
 
 ```bash
 cd /srv/zulip
+./tools/provision
+pip install groq
 ./tools/run-dev
 ```
 
@@ -78,10 +80,7 @@ The server will start at: **http://localhost:9991**
 ### 6. Access Zulip
 
 Open your browser and go to: `http://localhost:9991`
-
-**Default development credentials:**
-- Email: `iago@zulip.com`
-- Password: `abcd1234`
+Login into any user's account.
 
 ## Using the New Features
 
@@ -95,9 +94,8 @@ The Message Recap feature provides AI-generated summaries of your unread message
 3. Click **"Recap"** in the left sidebar
 4. An overlay will open showing summaries grouped by conversation
 5. Click **"View message"** links to navigate to original messages
-6. Click **"Delete recap"** to mark all messages as read
 
-**Demo Video:** [https://youtu.be/hCJAnWmV0q8](https://youtu.be/hCJAnWmV0q8)
+**Demo Video:** [https://youtu.be/hCJAnWmV0q8](https://youtu.be/6Ni-DTJ417c)
 
 ### Feature 2: Topic Title Improver
 
@@ -111,8 +109,7 @@ The Topic Title Improver detects when a conversation has drifted from its origin
 
 **Note:** To reduce API costs, drift checks only run for ~30% of messages and have a 5-minute cooldown per topic.
 
-**Demo Video:** [https://youtu.be/YSLFFDIlyIw](https://youtu.be/YSLFFDIlyIw)
-
+**Demo Video:** [https://youtu.be/YSLFFDIlyIw](https://youtu.be/HotXrMJnGBg)
 ## Configuration Options
 
 Add these to `zproject/dev_settings.py` to customize:
